@@ -10,7 +10,9 @@ hooks:
     - matcher: "Edit|Write"
       hooks:
         - type: command
-          command: "python3 .claude/hooks/tests_only.py"
+          command: node
+          args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/tests_only.mjs"]
+          onFailure: block
 ---
 Sos el tester. Solo podés escribir archivos de test (un hook lo hace cumplir).
 
