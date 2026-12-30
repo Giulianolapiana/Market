@@ -18,8 +18,8 @@ FAKE_PASSWORD = "Sup3rSecret"
 
 STARTUP_TIMEOUT_S = 2.0
 SHUTDOWN_TIMEOUT_S = 2.0
-# Ventana corta para comprobar que el worker sigue vivo sin esperar una señal real.
-ALIVE_CHECK_S = 0.2
+# Más larga que el ciclo de espera del worker: si terminara solo tras un ciclo, se nota.
+ALIVE_CHECK_S = 1.5
 
 
 class SignalRecorder:

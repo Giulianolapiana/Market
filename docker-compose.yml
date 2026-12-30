@@ -37,13 +37,11 @@ services:
 
   web:
     build: ./frontend
-    env_file:
-      - path: .env.example
+    environment:
+      API_PROXY_TARGET: http://api:8000
     ports:
       - "127.0.0.1:5173:5173"
-    depends_on:
-      api:
-        condition: service_healthy
+    # No depends_on: the page must load even when the API is down, to report it.
 
 volumes:
   db_data:

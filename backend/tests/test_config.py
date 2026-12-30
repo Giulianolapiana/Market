@@ -24,6 +24,7 @@ def test_f01_settings_reads_database_url_from_environment(
     settings = Settings()
 
     assert settings.database_url == FAKE_DATABASE_URL
+    assert "Sup3rSecret" not in repr(settings)
 
 
 def test_f01_settings_without_database_url_raises_validation_error() -> None:
@@ -39,8 +40,6 @@ def test_f01_settings_does_not_read_dotenv_file(tmp_path: Path) -> None:
         Settings()
 
 
-# Caso borde no pedido en la interfaz acordada: una URL vacía no es una configuración válida.
-# Este test falla hasta que Settings rechace strings vacíos o solo con espacios.
 @pytest.mark.parametrize("blank_value", ["", "   "])
 def test_f01_settings_rejects_blank_database_url(
     blank_value: str, monkeypatch: pytest.MonkeyPatch

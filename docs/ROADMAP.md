@@ -22,13 +22,13 @@
 - [ ] F2.5 Historial de movimientos + CSV (HU-07)
 
 ## Fase 3 — Alertas (1 semana)
-- [ ] F3.1 Tabla outbox + worker con `SKIP LOCKED`, reintentos y backoff
+- [ ] F3.1 Tabla outbox + worker con `SKIP LOCKED`, reintentos y backoff + logs en JSON en api y worker (ARQUITECTURA)
 - [ ] F3.2 Detección de cruce de umbral + rearme (en `StockService`) (HU-08, HU-09)
 - [ ] F3.3 Envío de email agrupado + email de prueba (HU-09)
 - [ ] F3.4 Resumen diario (HU-10) + panel de stock bajo (HU-11)
 
 ## Fase 4 — Google Sheets (1 semana)
-- [ ] F4.1 Cliente Sheets con backoff para 429 + creación de pestañas y encabezados
+- [ ] F4.1 Cliente Sheets con backoff para 429 + creación de pestañas y encabezados (antes: bloquear `credentials.json` y `client_secret*.json` en `guard.mjs` y `.gitignore`)
 - [ ] F4.2 Sync incremental por lotes (HU-12)
 - [ ] F4.3 Reconciliación nocturna (HU-13)
 - [ ] F4.4 Pantalla de configuración y salud de la sync (HU-14)

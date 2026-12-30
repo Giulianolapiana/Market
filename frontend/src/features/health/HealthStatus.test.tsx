@@ -178,8 +178,13 @@ describe('HealthStatus', () => {
       expect(screen.getByRole('status')).toHaveTextContent(/^API sin conexión$/)
 
       await act(async () => {
+        await vi.advanceTimersByTimeAsync(9_999)
+      })
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+
+      await act(async () => {
         // One extra ms: TanStack Query notifies React in a setTimeout(0) after the response.
-        await vi.advanceTimersByTimeAsync(10_001)
+        await vi.advanceTimersByTimeAsync(2)
       })
       expect(screen.getByRole('status')).toHaveTextContent(/^API en línea$/)
       expect(fetchMock).toHaveBeenCalledTimes(2)

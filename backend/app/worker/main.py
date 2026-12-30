@@ -1,6 +1,6 @@
 import logging
 import signal
-import threading
+import time
 from types import FrameType
 
 from app.core.config import Settings
@@ -12,18 +12,19 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO)
     Settings()  # Fail fast on missing configuration.
 
-    stop = threading.Event()
+    stopping = False
 
     def request_stop(_signum: int, _frame: FrameType | None) -> None:
-        stop.set()
+        # Only set a flag: taking a lock inside a signal handler could deadlock.
+        nonlocal stopping
+        stopping = True
 
     signal.signal(signal.SIGTERM, request_stop)
     signal.signal(signal.SIGINT, request_stop)
 
     logger.info("Worker started")
-    # Waking up periodically lets Windows deliver Ctrl+C, which an untimed wait would block.
-    while not stop.wait(timeout=1):
-        pass
+    while not stopping:
+        time.sleep(1)
     logger.info("Worker stopped")
 
 
