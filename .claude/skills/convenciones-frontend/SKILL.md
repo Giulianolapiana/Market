@@ -23,4 +23,4 @@ frontend/src/
 - Componentes chicos. La lógica va en hooks (`useXxx`), no en el JSX.
 - Formularios: validación en el cliente con el mismo criterio que el backend.
 - Textos de la UI en español; código en inglés.
-- Verificar con `npm run lint && npx tsc --noEmit && npm test`.
+- Verificar con `pnpm lint && pnpm exec tsc --noEmit && pnpm test`.

@@ -4,7 +4,7 @@
 
 ## Fase 0 — Base (1 semana)
 - [ ] F0.1 Esqueleto: docker-compose (db, api, worker, web), FastAPI con `/health`, React con Vite, CI local (pytest + ruff + mypy / lint + tsc)
-- [ ] F0.2 Alembic + modelos: usuarios, categorias, proveedores, productos, codigos_barra
+- [ ] F0.2 Alembic + modelos: usuarios, categorias, proveedores, productos, codigos_barra + endpoint `/ready` que verifique la conexión a la base (`/health` queda solo como chequeo de vida)
 - [ ] F0.3 Auth JWT + roles + seed del usuario dueño (HU-15)
 - [ ] F0.4 Generación de openapi.json + cliente TS
 

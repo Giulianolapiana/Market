@@ -15,12 +15,12 @@
 
 ## Comandos
 - Levantar: `docker compose up --build`
-- Tests backend: `cd backend && pytest -q`
-- Lint/tipos backend: `cd backend && ruff check . && mypy app`
-- Migraciones: `cd backend && alembic revision --autogenerate -m "<msg>" && alembic upgrade head`
-- Tests frontend: `cd frontend && npm test`
-- Lint/tipos frontend: `cd frontend && npm run lint && npx tsc --noEmit`
-- Cliente API: `cd frontend && npm run gen:api` (desde openapi.json)
+- Tests backend: `cd backend && uv run pytest -q`
+- Lint/tipos backend: `cd backend && uv run ruff check . && uv run mypy app`
+- Migraciones: `cd backend && uv run alembic revision --autogenerate -m "<msg>" && uv run alembic upgrade head`
+- Tests frontend: `cd frontend && pnpm test`
+- Lint/tipos frontend: `cd frontend && pnpm lint && pnpm exec tsc --noEmit`
+- Cliente API: `cd frontend && pnpm gen:api` (desde openapi.json)
 
 ## Reglas del dominio (no negociables)
 - Todo cambio de stock pasa por `StockService` en UNA transacción: movimiento + stock_actual + outbox.
